@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audi Showroom</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b0b0b;
+    color: white;
+}
+
+header {
+    background: black;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #e60023;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.hero {
+    height: 90vh;
+    background: url('https://images.unsplash.com/photo-1502877338535-766e1452684a') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 50px;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+}
+
+.container {
+    padding: 40px;
+}
+
+.cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.car-card {
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.car-card:hover {
+    transform: scale(1.05);
+}
+
+.car-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.car-card h3 {
+    padding: 10px;
+}
+
+.car-card button {
+    margin: 10px;
+    padding: 10px;
+    border: none;
+    background: #e60023;
+    color: white;
+    cursor: pointer;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #222;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+}
+
+button.submit {
+    width: 100%;
+    background: #e60023;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AUDI SHOWROOM</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#cars">Cars</a>
+        <a href="#booking">Booking</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Luxury Meets Performance</h2>
+</section>
+
+<section id="cars" class="container">
+    <h2>Available Cars</h2>
+    <div class="cars" id="carList"></div>
+</section>
+
+<section id="booking" class="container">
+    <h2>Request a Quote / Book Car</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <select required>
+            <option value="">Select Car</option>
+            <option>Audi A4</option>
+            <option>Audi Q7</option>
+            <option>Audi e-tron</option>
+        </select>
+        <input type="date" required>
+        <button class="submit">Submit Request</button>
+    </form>
+    <p id="response"></p>
+</section>
+
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<footer>
+    <p>© 2026 Audi Showroom | Premium Experience</p>
+</footer>
+
+<script>
+const cars = [
+{
+    name: "Audi A4",
+    img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a",
+    specs: "2.0L TFSI Engine, 201 HP, Automatic",
+    delivery: "30 days"
+},
+{
+    name: "Audi Q7",
+    img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6",
+    specs: "3.0L V6, 335 HP, Quattro AWD",
+    delivery: "45 days"
+},
+{
+    name: "Audi e-tron",
+    img: "https://images.unsplash.com/photo-1617788138017-80ad40651399",
+    specs: "Electric, 402 HP, 300km range",
+    delivery: "60 days"
+}
+];
+
+const carList = document.getElementById("carList");
+
+cars.forEach((car, index) => {
+    carList.innerHTML += `
+        <div class="car-card">
+            <img src="${car.img}">
+            <h3>${car.name}</h3>
+            <button onclick="viewDetails(${index})">View Details</button>
+        </div>
+    `;
+});
+
+function viewDetails(i) {
+    const car = cars[i];
+    document.getElementById("modalContent").innerHTML = `
+        <h2>${car.name}</h2>
+        <p><b>Engine & Specs:</b> ${car.specs}</p>
+        <p><b>Expected Delivery:</b> ${car.delivery}</p>
+        <button onclick="closeModal()">Close</button>
+    `;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function submitForm(e) {
+    e.preventDefault();
+    document.getElementById("response").innerText =
+        "✅ Your request has been submitted! Our team will contact you with pricing and doorstep delivery details.";
+}
+</script>
+
+</body>
+</html>
